@@ -1637,6 +1637,26 @@ function planSet(key, clear) {
   render();
   toast(`${PV.sel.size} ${PV.sel.size === 1 ? 'unit' : 'units'} bijgewerkt.`);
 }
+function planSaveMeta(id) {
+  if (!ed() || !PLAN_BY_ID[id]) return;
+  const serial = (($('pv-serial') || {}).value || '').trim();
+  const inspectionUrl = (($('pv-inspection') || {}).value || '').trim();
+  if (inspectionUrl) {
+    try {
+      const parsed = new URL(inspectionUrl);
+      if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error();
+    } catch (_) {
+      return toast('Vul een geldige SharePoint-link in (beginnend met https://).');
+    }
+  }
+  const x = Object.assign({}, S.units[id] || {});
+  if (serial) x.serialNumber = serial; else delete x.serialNumber;
+  if (inspectionUrl) x.inspectionUrl = inspectionUrl; else delete x.inspectionUrl;
+  if (Object.keys(x).length) S.units[id] = x; else delete S.units[id];
+  save();
+  render();
+  toast(`Registratie van ${id} opgeslagen.`);
+}
 function planSyncDeliveries() {
   if (!ed()) return;
   let added = 0;
@@ -1661,10 +1681,10 @@ function planSyncDeliveries() {
 }
 function planRows() {
   const f = v => v ? fmtDate(v) : '';
-  return PLAN_UNITS.map(u => { const x = S.units[u.id] || {}; return [u.id, u.hut, u.blok, f(x.p), f(x.g || x.d), PLAN_STATES.find(s => s[0] === unitState(u.id))[1]]; });
+  return PLAN_UNITS.map(u => { const x = S.units[u.id] || {}; return [u.id, u.hut, u.blok, f(x.p), f(x.g || x.d), PLAN_STATES.find(s => s[0] === unitState(u.id))[1], x.serialNumber || '', x.inspectionUrl || '']; });
 }
 function planCSV() {
-  const rows = [['Unit', 'Veldhuisje', 'Blok', 'Levering en plaatsing gepland', 'Geleverd en geplaatst op', 'Status'], ...planRows()];
+  const rows = [['Unit', 'Veldhuisje', 'Blok', 'Levering en plaatsing gepland', 'Geleverd en geplaatst op', 'Status', 'Serienummer', 'Ingangscontrole PDF'], ...planRows()];
   dl('bess-units.csv', new Blob(['\ufeff' + rows.map(r => r.join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
 }
 
@@ -1701,20 +1721,31 @@ function planPanel() {
   const byState = {};
   ids.forEach(id => { const s = unitState(id); byState[s] = (byState[s] || 0) + 1; });
   const huts = [...new Set(ids.map(id => PLAN_BY_ID[id].hut))];
-  let head;
+  let head, meta = '';
   if (ids.length === 1) {
     const id = ids[0], u = PLAN_BY_ID[id], x = S.units[id] || {};
     head = `<h3 class="font-semibold">${id}</h3><div class="text-sm mb-2" style="color:var(--mut)">Veldhuisje ${u.hut} &middot; blok ${u.blok}</div>
       <dl class="plan-dl text-sm"><dt>Levering en plaatsing gepland</dt><dd>${x.p ? fmtDate(x.p) : '-'}${unitOverdue(id) ? ' <span style="color:var(--bad)">(verstreken)</span>' : ''}</dd><dt>Geleverd en geplaatst op</dt><dd>${x.g || x.d ? fmtDate(x.g || x.d) : '-'}</dd></dl>`;
+    meta = EDIT
+      ? `<div class="mt-3 pt-3" style="border-top:1px solid var(--line);max-width:620px">
+          <div class="mb-2"><label class="text-xs" for="pv-serial" style="color:var(--mut)">Serienummer</label><input id="pv-serial" class="mt-1" type="text" maxlength="120" placeholder="Voer serienummer in" value="${esc(x.serialNumber || '')}"></div>
+          <div class="mb-2"><label class="text-xs" for="pv-inspection" style="color:var(--mut)">SharePoint-link ingangscontrole (PDF)</label><input id="pv-inspection" class="mt-1" type="url" placeholder="https://...sharepoint.com/..." value="${esc(x.inspectionUrl || '')}"></div>
+          <button class="btn pri" onclick="planSaveMeta('${id}')">Serienummer en documentlink opslaan</button>
+        </div>`
+      : `<div class="mt-3 pt-3 text-sm" style="border-top:1px solid var(--line)">
+          <div><span style="color:var(--mut)">Serienummer:</span> <b>${x.serialNumber ? esc(x.serialNumber) : 'Nog niet geregistreerd'}</b></div>
+          <div class="mt-1"><span style="color:var(--mut)">Ingangscontrole:</span> ${x.inspectionUrl ? `<a href="${esc(x.inspectionUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Open PDF-document ↗</a>` : '<span style="color:var(--mut)">Nog geen document gekoppeld</span>'}</div>
+        </div>`;
   } else {
     head = `<h3 class="font-semibold">${ids.length} units geselecteerd</h3><div class="text-sm mb-1" style="color:var(--mut)">Veldhuisje${huts.length > 1 ? 's' : ''} ${huts.join(', ')}</div>
       <div class="text-xs mb-2">${PLAN_STATES.filter(([k]) => byState[k]).map(([k, l]) => `${byState[k]}&times; ${l.toLowerCase()}`).join(' &middot; ')}</div>`;
+    meta = '<p class="text-xs mt-2" style="color:var(--mut)">Selecteer één unit om het serienummer en de ingangscontrole-link te bekijken of te wijzigen.</p>';
   }
   const row = (key, label, def) => `<div class="mb-2"><label class="text-xs" style="color:var(--mut)">${label}</label><div class="flex gap-2 mt-1"><input type="date" id="pv-${key}" value="${def}" style="flex:1;min-width:0"><button class="btn pri" onclick="planSet('${key}')">Zet</button><button class="btn" title="Datum wissen" onclick="planSet('${key}', true)">Wis</button></div></div>`;
   const form = EDIT
     ? `<div class="forms">${row('p', 'Levering en plaatsing gepland op', '')}${row('g', 'Geleverd en geplaatst op', planToday())}</div>`
     : '<div><p class="text-xs mt-2" style="color:var(--mut)">Ontgrendel bewerken om de status te wijzigen.</p></div>';
-  return `<div class="pp"><div>${head}<button class="btn mt-2" onclick="planClearSel()">Selectie wissen</button></div>${form}</div>${sync}`;
+  return `<div class="pp"><div>${head}<button class="btn mt-2" onclick="planClearSel()">Selectie wissen</button></div>${form}</div>${meta}${sync}`;
 }
 function planV() {
   const c = planCounts(), n = PLAN_UNITS.length;
@@ -2159,7 +2190,7 @@ function expXLSX() {
   })], [26, 12, 18, 12, 10, 16, 22, 12]);
 
   A('Alle leveringen', [['Datum', 'Schip', 'Veldhuisje', 'Blok', 'Units', 'Status'], ...[...D].sort((a, c) => a.date.localeCompare(c.date)).map(x => [fmtDate(x.date), sn(x.shipId), x.hut, HB[x.hut] || '', x.units, x.status])], [12, 26, 12, 10, 8, 12]);
-  A('Units', [['Unit', 'Veldhuisje', 'Blok', 'Geleverd', 'Plaatsing gepland', 'Geplaatst', 'Status'], ...planRows()], [14, 12, 10, 14, 18, 14, 36]);
+  A('Units', [['Unit', 'Veldhuisje', 'Blok', 'Geleverd', 'Plaatsing gepland', 'Geplaatst', 'Status', 'Serienummer', 'Ingangscontrole PDF'], ...planRows()], [14, 12, 10, 14, 18, 14, 36, 24, 55]);
   const arr = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
   dl('bess-complete-export.xlsx', new Blob([arr], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
 }
