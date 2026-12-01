@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T14:24:52.164Z",
+  "updatedAt": "2026-12-01T14:25:27.110Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -548,35 +548,43 @@
   "units": {
     "BP30-1A": {
       "g": "2026-11-10",
-      "serialNumber": "TG72625300012T"
+      "serialNumber": "TG72625300012T",
+      "p": "2026-11-10"
     },
     "BP17-1A": {
       "g": "2026-11-10",
-      "serialNumber": "TG72625300001FW"
+      "serialNumber": "TG72625300001FW",
+      "p": "2026-11-10"
     },
     "BP18-1A": {
       "g": "2026-11-10",
-      "serialNumber": "TG72625300012"
+      "serialNumber": "TG72625300012",
+      "p": "2026-11-10"
     },
     "BP21-1A": {
       "g": "2026-11-10",
-      "serialNumber": "TG7262530000DY"
+      "serialNumber": "TG7262530000DY",
+      "p": "2026-11-10"
     },
     "BP22-1A": {
       "g": "2026-11-10",
-      "serialNumber": "TG7262530000L5"
+      "serialNumber": "TG7262530000L5",
+      "p": "2026-11-10"
     },
     "BP25-1A": {
       "g": "2026-11-10",
-      "serialNumber": "TG726252000265"
+      "serialNumber": "TG726252000265",
+      "p": "2026-11-10"
     },
     "BP26-1A": {
       "g": "2026-11-10",
-      "serialNumber": "TG7262530001JP"
+      "serialNumber": "TG7262530001JP",
+      "p": "2026-11-10"
     },
     "BP29-1A": {
       "g": "2026-11-10",
-      "serialNumber": "TG7262530000ZX"
+      "serialNumber": "TG7262530000ZX",
+      "p": "2026-11-10"
     },
     "BP09-1A": {
       "g": "2026-11-11",
