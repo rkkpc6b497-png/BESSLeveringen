@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T14:26:08.814Z",
+  "updatedAt": "2026-12-02T12:03:02.964Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -197,7 +197,7 @@
       "hut": "1B",
       "id": "x2hymlhx",
       "shipId": "s6",
-      "status": "Gepland",
+      "status": "Bevestigd",
       "units": 8
     },
     {
@@ -205,7 +205,7 @@
       "hut": "1B",
       "id": "x6804383",
       "shipId": "s6",
-      "status": "Gepland",
+      "status": "Bevestigd",
       "units": 2
     },
     {
@@ -213,7 +213,7 @@
       "hut": "1C",
       "id": "xitv823z",
       "shipId": "s3",
-      "status": "Gepland",
+      "status": "Bevestigd",
       "units": 6
     },
     {
@@ -221,7 +221,7 @@
       "hut": "1C",
       "id": "xn0l992e",
       "shipId": "s3",
-      "status": "Gepland",
+      "status": "Bevestigd",
       "units": 8
     },
     {
@@ -229,7 +229,7 @@
       "hut": "1C",
       "id": "x415r8nk",
       "shipId": "s3",
-      "status": "Gepland",
+      "status": "Bevestigd",
       "units": 4
     },
     {
@@ -237,7 +237,7 @@
       "hut": "1C",
       "id": "x43xqxzb",
       "shipId": "s4",
-      "status": "Gepland",
+      "status": "Bevestigd",
       "units": 2
     },
     {
@@ -245,7 +245,7 @@
       "hut": "1D",
       "id": "xs4q0s0u",
       "shipId": "s4",
-      "status": "Gepland",
+      "status": "Bevestigd",
       "units": 2
     },
     {
@@ -253,7 +253,7 @@
       "hut": "1D",
       "id": "x643qwmx",
       "shipId": "s4",
-      "status": "Gepland",
+      "status": "Bevestigd",
       "units": 8
     },
     {
@@ -261,7 +261,7 @@
       "hut": "1D",
       "id": "xnrab394",
       "shipId": "s6",
-      "status": "Gepland",
+      "status": "Bevestigd",
       "units": 4
     },
     {
@@ -269,7 +269,7 @@
       "hut": "1D",
       "id": "xdgu5z96",
       "shipId": "s4",
-      "status": "Gepland",
+      "status": "Bevestigd",
       "units": 4
     },
     {
@@ -277,7 +277,7 @@
       "hut": "1D",
       "id": "xm0cliku",
       "shipId": "s6",
-      "status": "Gepland",
+      "status": "Bevestigd",
       "units": 6
     },
     {
