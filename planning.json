@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T09:13:35.622Z",
+  "updatedAt": "2026-12-03T09:13:46.563Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -572,7 +572,8 @@
     "BP22-1A": {
       "g": "2026-11-10",
       "serialNumber": "TG7262530000L5",
-      "p": "2026-11-11"
+      "p": "2026-11-11",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP22-1A%20_%202026-11-10T12_39_39Z.pdf?d=w5fc68c63e4434b90b70654b71a2100c0&csf=1&web=1&e=W87Hc2"
     },
     "BP25-1A": {
       "g": "2026-11-10",
