@@ -124,15 +124,35 @@
 .pu.od{stroke:#d23f31;stroke-width:2.2}
 .pu.sel{stroke:#0f1419;stroke-width:2.6;fill-opacity:.9}
 .pu.dim{opacity:.15}
-.plan-panel{margin:12px auto 0;width:min(100%,980px)}
-.plan-panel.stick{position:sticky;bottom:12px;z-index:6;box-shadow:0 18px 50px -18px rgba(15,20,25,.35)}
-.plan-panel .pp{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-start}
-.plan-panel .pp>div{min-width:220px;flex:0 1 280px}
-.plan-panel .pp .forms{flex:1 1 480px;display:flex;flex-wrap:wrap;gap:0 14px}.plan-panel .pp .forms>div{flex:1 1 210px}
-.plan-panel input{max-width:100%}
-.plan-panel input[type="date"]{min-width:170px;white-space:nowrap}
-.plan-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px}.plan-dl dt{color:var(--mut);white-space:nowrap}.plan-dl dd{margin:0;font-weight:500;white-space:nowrap}
-@media(max-width:640px){.plan-panel{width:100%}.plan-panel .pp>div,.plan-panel .pp .forms{flex-basis:100%}.plan-dl{grid-template-columns:minmax(0,1fr) max-content}}
+.plan-panel{--pp-bg:#fff;--pp-bd:#9aa5b3;--pp-in:#f1f3f6;--pp-lbl:#3d4752;--pp-sh:0 -8px 30px -8px rgba(15,20,25,.3),0 18px 50px -18px rgba(15,20,25,.35);margin:12px auto 0;width:min(100%,1040px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plan-panel{--pp-bg:#212a35;--pp-bd:#566577;--pp-in:#0e1318;--pp-lbl:#c3ccd7;--pp-sh:0 -10px 40px -6px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.5)}}
+.plan-panel.card{padding:20px 24px!important;background:var(--pp-bg);border:1px solid var(--pp-bd);border-top:3px solid var(--volt);box-shadow:var(--pp-sh)}
+.plan-panel.stick{position:sticky;bottom:12px;z-index:6}
+.plan-panel .pp{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:18px 40px;align-items:start}
+.plan-panel .pp>*{min-width:0}
+.pp-info h3{margin:0;font:600 22px/1.2 'Bricolage Grotesque','Geist',sans-serif;letter-spacing:-.01em;color:var(--fg)}
+.pp-sub{margin:4px 0 14px;color:var(--pp-lbl);font-size:13.5px}
+.plan-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0 0 16px;font-size:13.5px}
+.plan-dl dt{color:var(--pp-lbl);white-space:nowrap}.plan-dl dd{margin:0;color:var(--fg);font-weight:600;white-space:nowrap}
+.plan-panel .forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.plan-panel .forms>div{margin:0!important}
+.plan-panel .lbl{display:block;margin-bottom:6px;color:var(--pp-lbl);font:500 12.5px 'Geist',sans-serif}
+.plan-panel .row{display:flex;gap:8px}
+.plan-panel input:not([type=checkbox]){max-width:100%;background:var(--pp-in);border:1px solid var(--pp-bd);color:var(--fg)}
+.plan-panel input[type="date"]{min-width:0;white-space:nowrap}
+.plan-panel input::placeholder{color:var(--pp-lbl);opacity:.75}
+.plan-panel input:focus{border-color:var(--volt);box-shadow:0 0 0 3px color-mix(in srgb,var(--volt) 35%,transparent)}
+.plan-panel .btn{border-color:var(--pp-bd);background:transparent;color:var(--fg);white-space:nowrap}
+.plan-panel .btn:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.plan-panel .btn.pri{background:var(--volt);border-color:var(--volt);color:#0f1419;font-weight:600}
+.plan-panel .btn.pri:hover{filter:brightness(.95)}
+.plan-panel .hint{margin:0;color:var(--pp-lbl);font-size:13px}
+.pp-meta{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--pp-bd);font-size:13.5px}
+.pp-meta .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 20px}
+.pp-meta .mact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.pp-meta .mact .btn{margin:0!important}
+.pp-meta .ro{display:flex;flex-wrap:wrap;gap:6px 32px}.pp-meta .ro span{color:var(--pp-lbl)}
+@media(max-width:760px){.plan-panel{width:100%}.plan-panel.card{padding:16px!important}.plan-panel .pp{grid-template-columns:minmax(0,1fr);gap:14px}.plan-panel .forms,.pp-meta .mgrid{grid-template-columns:minmax(0,1fr)}.plan-panel.stick{max-height:62vh;overflow:auto}}
 </style>
   <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-auto{margin-left:auto}.mr-auto{margin-right:auto}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.w-full{width:100%}.max-w-screen-2xl{max-width:1536px}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-decimal{list-style-type:decimal}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.overflow-x-auto{overflow-x:auto}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-4{padding-left:1rem;padding-right:1rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pl-5{padding-left:1.25rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-medium{font-weight:500}.font-semibold{font-weight:600}.opacity-50{opacity:.5}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}@media (min-width:640px){.sm\:inline{display:inline}}@media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.md\:p-6{padding:1.5rem}}@media (min-width:1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.xl\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}}</style>
 </head>
@@ -1717,36 +1737,36 @@ function planAgenda() {
 function planPanel() {
   const ids = [...PV.sel];
   const sync = EDIT ? `<button class="btn mt-3" onclick="planSyncDeliveries()" title="Markeert per veldhuisje de eerste units als geleverd en geplaatst, passend bij de leveringen">Afronding invullen vanuit leveringen</button>` : '';
-  if (!ids.length) return `<div class="pp"><div><h3 class="font-semibold mb-1">Geen selectie</h3>
-    <p class="text-sm" style="color:var(--mut)">Klik op een unit. Houd Shift ingedrukt en sleep, of kies <b>Selecteren</b> bovenaan, om meerdere units tegelijk te kiezen.${EDIT ? '' : ' Ontgrendel bewerken om de status te wijzigen.'}</p></div></div>${sync}`;
+  if (!ids.length) return `<div class="pp" style="grid-template-columns:minmax(0,1fr)"><div class="pp-info"><h3 style="font-size:18px">Geen selectie</h3>
+    <p class="hint" style="margin-top:6px">Klik op een unit. Houd Shift ingedrukt en sleep, of kies <b>Selecteren</b> bovenaan, om meerdere units tegelijk te kiezen.${EDIT ? '' : ' Ontgrendel bewerken om de status te wijzigen.'}</p>${sync ? `<div style="margin-top:12px">${sync}</div>` : ''}</div></div>`;
   const byState = {};
   ids.forEach(id => { const s = unitState(id); byState[s] = (byState[s] || 0) + 1; });
   const huts = [...new Set(ids.map(id => PLAN_BY_ID[id].hut))];
   let head, meta = '';
   if (ids.length === 1) {
     const id = ids[0], u = PLAN_BY_ID[id], x = S.units[id] || {};
-    head = `<h3 class="font-semibold">${id}</h3><div class="text-sm mb-2" style="color:var(--mut)">Veldhuisje ${u.hut} &middot; blok ${u.blok}</div>
-      <dl class="plan-dl text-sm"><dt>Levering en plaatsing gepland</dt><dd>${x.p ? fmtDate(x.p) : '-'}${unitOverdue(id) ? ' <span style="color:var(--bad)">(verstreken)</span>' : ''}</dd><dt>Geleverd en geplaatst op</dt><dd>${x.g || x.d ? fmtDate(x.g || x.d) : '-'}</dd></dl>`;
+    head = `<h3>${id}</h3><div class="pp-sub">Veldhuisje ${u.hut} &middot; blok ${u.blok}</div>
+      <dl class="plan-dl"><dt>Levering en plaatsing gepland</dt><dd>${x.p ? fmtDate(x.p) : '-'}${unitOverdue(id) ? ' <span style="color:var(--bad);font-weight:500">(verstreken)</span>' : ''}</dd><dt>Geleverd en geplaatst op</dt><dd>${x.g || x.d ? fmtDate(x.g || x.d) : '-'}</dd></dl>`;
     meta = EDIT
-      ? `<div class="mt-3 pt-3" style="border-top:1px solid var(--line);max-width:620px">
-          <div class="mb-2"><label class="text-xs" for="pv-serial" style="color:var(--mut)">Serienummer</label><input id="pv-serial" class="mt-1" type="text" maxlength="120" placeholder="Voer serienummer in" value="${esc(x.serialNumber || '')}"></div>
-          <div class="mb-2"><label class="text-xs" for="pv-inspection" style="color:var(--mut)">SharePoint-link ingangscontrole (PDF)</label><input id="pv-inspection" class="mt-1" type="url" placeholder="https://...sharepoint.com/..." value="${esc(x.inspectionUrl || '')}"></div>
-          <button class="btn pri" onclick="planSaveMeta('${id}')">Serienummer en documentlink opslaan</button>
+      ? `<div class="mgrid">
+          <div><label class="lbl" for="pv-serial">Serienummer</label><input id="pv-serial" type="text" maxlength="120" placeholder="Voer serienummer in" value="${esc(x.serialNumber || '')}"></div>
+          <div><label class="lbl" for="pv-inspection">SharePoint-link ingangscontrole (PDF)</label><input id="pv-inspection" type="url" placeholder="https://...sharepoint.com/..." value="${esc(x.inspectionUrl || '')}"></div>
+          <div class="mact"><button class="btn pri" onclick="planSaveMeta('${id}')">Serienummer en documentlink opslaan</button>${sync}</div>
         </div>`
-      : `<div class="mt-3 pt-3 text-sm" style="border-top:1px solid var(--line)">
-          <div><span style="color:var(--mut)">Serienummer:</span> <b>${x.serialNumber ? esc(x.serialNumber) : 'Nog niet geregistreerd'}</b></div>
-          <div class="mt-1"><span style="color:var(--mut)">Ingangscontrole:</span> ${x.inspectionUrl ? `<a href="${esc(x.inspectionUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Open PDF-document ↗</a>` : '<span style="color:var(--mut)">Nog geen document gekoppeld</span>'}</div>
+      : `<div class="ro">
+          <div><span>Serienummer:</span> <b>${x.serialNumber ? esc(x.serialNumber) : 'Nog niet geregistreerd'}</b></div>
+          <div><span>Ingangscontrole:</span> ${x.inspectionUrl ? `<a href="${esc(x.inspectionUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600">Open PDF-document ↗</a>` : '<span>Nog geen document gekoppeld</span>'}</div>
         </div>`;
   } else {
-    head = `<h3 class="font-semibold">${ids.length} units geselecteerd</h3><div class="text-sm mb-1" style="color:var(--mut)">Veldhuisje${huts.length > 1 ? 's' : ''} ${huts.join(', ')}</div>
-      <div class="text-xs mb-2">${PLAN_STATES.filter(([k]) => byState[k]).map(([k, l]) => `${byState[k]}&times; ${l.toLowerCase()}`).join(' &middot; ')}</div>`;
-    meta = '<p class="text-xs mt-2" style="color:var(--mut)">Selecteer één unit om het serienummer en de ingangscontrole-link te bekijken of te wijzigen.</p>';
+    head = `<h3>${ids.length} units geselecteerd</h3><div class="pp-sub" style="margin-bottom:6px">Veldhuisje${huts.length > 1 ? 's' : ''} ${huts.join(', ')}</div>
+      <div class="pp-sub" style="margin:0 0 14px;font-size:12.5px">${PLAN_STATES.filter(([k]) => byState[k]).map(([k, l]) => `${byState[k]}&times; ${l.toLowerCase()}`).join(' &middot; ')}</div>`;
+    meta = `<p class="hint">Selecteer één unit om het serienummer en de ingangscontrole-link te bekijken of te wijzigen.</p>${sync ? `<div class="mact" style="display:flex;margin-top:12px">${sync}</div>` : ''}`;
   }
-  const row = (key, label, def) => `<div class="mb-2"><label class="text-xs" style="color:var(--mut)">${label}</label><div class="flex gap-2 mt-1"><input type="date" id="pv-${key}" value="${def}" style="flex:1;min-width:0"><button class="btn pri" onclick="planSet('${key}')">Zet</button><button class="btn" title="Datum wissen" onclick="planSet('${key}', true)">Wis</button></div></div>`;
+  const row = (key, label, def) => `<div><label class="lbl" for="pv-${key}">${label}</label><div class="row"><input type="date" id="pv-${key}" value="${def}" style="flex:1;min-width:0"><button class="btn pri" onclick="planSet('${key}')">Zet</button><button class="btn" title="Datum wissen" onclick="planSet('${key}', true)">Wis</button></div></div>`;
   const form = EDIT
     ? `<div class="forms">${row('p', 'Levering en plaatsing gepland op', '')}${row('g', 'Geleverd en geplaatst op', planToday())}</div>`
-    : '<div><p class="text-xs mt-2" style="color:var(--mut)">Ontgrendel bewerken om de status te wijzigen.</p></div>';
-  return `<div class="pp"><div>${head}<button class="btn mt-2" onclick="planClearSel()">Selectie wissen</button></div>${form}</div>${meta}${sync}`;
+    : '<div><p class="hint">Ontgrendel bewerken om de status te wijzigen.</p></div>';
+  return `<div class="pp"><div class="pp-info">${head}<button class="btn" onclick="planClearSel()">Selectie wissen</button></div>${form}<div class="pp-meta">${meta}</div></div>`;
 }
 function planV() {
   const c = planCounts(), n = PLAN_UNITS.length;
