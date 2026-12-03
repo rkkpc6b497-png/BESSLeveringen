@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T09:19:31.794Z",
+  "updatedAt": "2026-12-03T09:19:48.481Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -786,7 +786,8 @@
     "BP07-1B": {
       "g": "2026-11-27",
       "serialNumber": "TG726252000242",
-      "p": "2026-11-27"
+      "p": "2026-11-27",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Alpha%20BP07-1B%20_%202026-11-27T14_19_27Z.pdf?d=w13a5579e7a69457180a3d496d9f0705a&csf=1&web=1&e=kpksrz"
     },
     "BP08-1B": {
       "g": "2026-11-27",
