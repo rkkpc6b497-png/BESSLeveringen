@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T09:14:17.985Z",
+  "updatedAt": "2026-12-03T09:14:43.541Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -578,7 +578,8 @@
     "BP25-1A": {
       "g": "2026-11-10",
       "serialNumber": "TG726252000265",
-      "p": "2026-11-11"
+      "p": "2026-11-11",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP25-1A%20_%202026-11-10T10_24_22Z.pdf?d=w9975344df73f4fb4ac420fc857c670c0&csf=1&web=1&e=JNN45d"
     },
     "BP26-1A": {
       "g": "2026-11-10",
