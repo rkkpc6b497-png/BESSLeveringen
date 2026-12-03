@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T09:11:01.766Z",
+  "updatedAt": "2026-12-03T09:11:14.176Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -613,7 +613,8 @@
     "BP14-1A": {
       "g": "2026-11-11",
       "serialNumber": "TG7262530001C6",
-      "p": "2026-11-11"
+      "p": "2026-11-11",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP14-1A%20_%202026-11-11T09_42_22Z.pdf?d=wcc152516e485467bb8f82fd852cc8acb&csf=1&web=1&e=87asu9"
     },
     "BP15-1A": {
       "g": "2026-11-11",
