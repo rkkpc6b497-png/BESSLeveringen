@@ -11,7 +11,7 @@
     :root{--bg:#f4f5f7;--card:#fff;--fg:#0f1419;--mut:#6b7684;--line:#e6e9ee;--bd:#dbe0e7;--seg:#eceff3;--segon:#fff;--acc:#0f1419;--accfg:#fff;--volt:#c6f432;--hero:#0f1419;--bad:#d23f31;--ok:#1f8a4c;--warn:#a9690f;--sh:0 1px 2px rgba(15,20,25,.04),0 14px 36px -20px rgba(15,20,25,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
     @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0e12;--card:#12171d;--fg:#eef1f5;--mut:#8b96a4;--line:#1f262e;--bd:#2a333d;--seg:#1a2027;--segon:#27303a;--acc:#c6f432;--accfg:#0f1419;--hero:#18220c;--bad:#ff8577;--ok:#6fd58f;--warn:#e6b85c;--sh:0 1px 2px rgba(0,0,0,.4),0 14px 36px -20px rgba(0,0,0,.8)}}
     html{scroll-padding-top:env(safe-area-inset-top,0px)}
-    ::selection{background:var(--volt);color:#0f1419}
+    ::selection{background:var(--acc);color:var(--accfg)}
     body{background:var(--bg);color:var(--fg);font-family:'Geist',system-ui,sans-serif;font-size:14px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
     /* kop */
     .hd{position:sticky;top:0;z-index:20;padding-top:2px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -76,8 +76,8 @@
     .kpi>span:first-child{display:block;font-size:12.5px;font-weight:500;line-height:1.3}
     .kpi b{display:block;margin:16px 0 0;font:500 32px/1 'Bricolage Grotesque','Geist',sans-serif;letter-spacing:-.02em}
     .kpi .text-xs{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
-                .xl\:grid-cols-6>.kpi:nth-child(3){background:var(--volt);border-color:var(--volt);color:#0f1419}
-    .xl\:grid-cols-6>.kpi:nth-child(3)>span:first-child,.xl\:grid-cols-6>.kpi:nth-child(3) .text-xs{color:rgba(15,20,25,.62)!important}
+                .xl\:grid-cols-6>.kpi:nth-child(3){background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+    .xl\:grid-cols-6>.kpi:nth-child(3)>span:first-child,.xl\:grid-cols-6>.kpi:nth-child(3) .text-xs{color:color-mix(in srgb,var(--accfg) 82%,transparent)!important}
     .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:50%}
     #modal{position:fixed;inset:0;background:rgba(10,14,18,.4);display:none;align-items:center;justify-content:center;padding:12px;z-index:30}
     #modal.on{display:flex}
@@ -126,7 +126,7 @@
 .pu.dim{opacity:.15}
 .plan-panel{--pp-bg:#fff;--pp-bd:#9aa5b3;--pp-in:#f1f3f6;--pp-lbl:#3d4752;--pp-sh:0 -8px 30px -8px rgba(15,20,25,.3),0 18px 50px -18px rgba(15,20,25,.35);margin:12px auto 0;width:min(100%,1040px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plan-panel{--pp-bg:#212a35;--pp-bd:#566577;--pp-in:#0e1318;--pp-lbl:#c3ccd7;--pp-sh:0 -10px 40px -6px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.5)}}
-.plan-panel.card{padding:20px 24px!important;background:var(--pp-bg);border:1px solid var(--pp-bd);border-top:3px solid var(--volt);box-shadow:var(--pp-sh)}
+.plan-panel.card{padding:20px 24px!important;background:var(--pp-bg);border:1px solid var(--pp-bd);box-shadow:var(--pp-sh)}
 .plan-panel.stick{position:sticky;bottom:12px;z-index:6}
 .plan-panel .pp{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:18px 40px;align-items:start}
 .plan-panel .pp>*{min-width:0}
@@ -144,7 +144,7 @@
 .plan-panel input:focus{border-color:var(--volt);box-shadow:0 0 0 3px color-mix(in srgb,var(--volt) 35%,transparent)}
 .plan-panel .btn{border-color:var(--pp-bd);background:transparent;color:var(--fg);white-space:nowrap}
 .plan-panel .btn:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
-.plan-panel .btn.pri{background:var(--volt);border-color:var(--volt);color:#0f1419;font-weight:600}
+.plan-panel .btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accfg);font-weight:600}
 .plan-panel .btn.pri:hover{filter:brightness(.95)}
 .plan-panel .hint{margin:0;color:var(--pp-lbl);font-size:13px}
 .pp-meta{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--pp-bd);font-size:13.5px}
@@ -159,7 +159,57 @@
 .plan-panel .pp.ro .pp-info>.btn{float:none}
 .plan-panel .pp.ro .pp-meta{padding-top:12px}
 .plan-panel .pp.ro .ro{flex-direction:column;gap:4px}
+.pp.one{grid-template-columns:minmax(0,1fr);gap:18px}
+.pp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.trk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 20px}
+.trk>li{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:12px;border-top:4px solid var(--pp-bd)}
+.trk>li.ok{border-top-color:var(--blk)}
+.trk .k{font:500 12.5px 'Geist',sans-serif;color:var(--pp-lbl)}
+.trk .v{font:600 15px/1.35 'Geist',sans-serif;color:var(--fg);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.trk .v.no{font-weight:400;color:var(--pp-lbl)}
+.trk .v a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.trk .v a:focus-visible,.plan-panel .btn:focus-visible{outline:2px solid var(--volt);outline-offset:2px}
+.trk .row .btn{flex:1}
+.pp .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.pp .acts .btn{margin:0!important}
+.plan-panel .pp.ro.one .trk{grid-template-columns:minmax(0,1fr);gap:12px}
+.plan-panel .pp.ro.one .trk>li{padding:0 0 0 12px;border-top:0;border-left:4px solid var(--pp-bd);gap:2px}
+.plan-panel .pp.ro.one .trk>li.ok{border-left-color:var(--blk)}
+@media(max-width:760px){.trk{grid-template-columns:minmax(0,1fr)}.trk>li{padding:0 0 0 12px;border-top:0;border-left:4px solid var(--pp-bd)}.trk>li.ok{border-left-color:var(--blk)}}
 @media(max-width:760px){.plan-panel{width:100%}.plan-panel.card{padding:16px!important}.plan-panel .pp{grid-template-columns:minmax(0,1fr);gap:14px}.plan-panel .forms,.pp-meta .mgrid{grid-template-columns:minmax(0,1fr)}.plan-panel.stick{max-height:62vh;overflow:auto}.plan-panel:has(.pp.ro){width:100%}}
+
+    /* ontwerp: kabelblauw op koel staal, blokkleuren dragen de identiteit */
+    :root{--bg:#eceff2;--card:#fff;--fg:#121b24;--mut:#55636f;--line:#d5dbe1;--bd:#a9b4be;--seg:#e1e6ea;--segon:#fff;--acc:#0b5f6b;--accfg:#fff;--volt:#0b5f6b;--hero:#0d2a33;--sh:0 1px 0 rgba(18,27,36,.05)}
+    @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1319;--card:#141c24;--fg:#edf1f4;--mut:#98a5b1;--line:#25303a;--bd:#3a4856;--seg:#1c262f;--segon:#2a3642;--acc:#5fd0dc;--accfg:#08181c;--volt:#5fd0dc;--hero:#0e2a31;--sh:0 1px 0 rgba(0,0,0,.35)}}
+    .card{border-radius:12px}
+    .btn,input:not([type=checkbox]),select{border-radius:8px}
+    .navs{width:auto;max-width:none;margin:2px 12px 0;padding:0;gap:4px;border-radius:0;background:transparent;overflow-x:auto}
+    .tab{padding:10px 12px;border-radius:0;background:transparent}
+    .tab.on{background:transparent;box-shadow:inset 0 -3px 0 var(--acc);color:var(--fg);font-weight:600}
+    .hd .navs{margin-bottom:0}
+    main h1{font-weight:600!important;letter-spacing:-.03em}
+    th{color:var(--mut);font-weight:600}
+
+    /* polijsten: twee lettergewichten, rustige chrome, accent spaarzaam */
+    @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--acc:#e6ebef;--accfg:#0d1319}}
+    .tab.on{font-weight:500;box-shadow:inset 0 -3px 0 var(--volt)}
+    main h1,main h2,.pp-info h3,.font-bold,.font-semibold,th,.trk .v,.plan-panel .btn.pri{font-weight:500!important}
+    .trk .v{letter-spacing:0}
+    .plan-panel.card{border-radius:12px}
+    .btn,.tab,.chip,input:not([type=checkbox]),select{transition-property:color,background-color,border-color,box-shadow,transform;transition-duration:.15s;transition-timing-function:ease-out}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+    /* review: aanraakdoelen, getallen rechts, één linkerrand, subtitel, melding */
+    @media(pointer:coarse){.btn,.ibtn,.tab,.mi,input:not([type=checkbox]),select{min-height:44px}.ibtn{min-width:44px}}
+    table.num th:not(:first-child),table.num td:not(:first-child){text-align:right}
+    table.num td b{font-weight:500}
+    table.num tbody td:last-child{color:var(--fg)}
+    .hd>div:first-child{padding-left:12px;padding-right:12px}
+    .navs{margin-left:12px;margin-right:12px}
+    @media(min-width:768px){.hd>div:first-child{padding-left:24px;padding-right:24px}.navs{margin-left:24px;margin-right:24px}}
+    @media(max-width:640px){.brand small{display:block}.brand small .rng{display:none}}
+    .warnbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 </style>
   <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-auto{margin-left:auto}.mr-auto{margin-right:auto}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.w-full{width:100%}.max-w-screen-2xl{max-width:1536px}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-decimal{list-style-type:decimal}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.overflow-x-auto{overflow-x:auto}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-4{padding-left:1rem;padding-right:1rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pl-5{padding-left:1.25rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-medium{font-weight:500}.font-semibold{font-weight:600}.opacity-50{opacity:.5}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}@media (min-width:640px){.sm\:inline{display:inline}}@media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.md\:p-6{padding:1.5rem}}@media (min-width:1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.xl\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}}</style>
 </head>
@@ -169,7 +219,7 @@
     <div class="mr-auto flex items-center gap-3">
       <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
         <rect width="36" height="36" rx="11" fill="#0f1419"/>
-        <path d="M20 6 9.5 20h7.2L15.5 30 26.5 15.5h-7.3z" fill="#c6f432"/>
+        <path d="M20 6 9.5 20h7.2L15.5 30 26.5 15.5h-7.3z" fill="#5fd0dc"/>
       </svg>
       <div class="brand">
         BESS Leveringskalender
@@ -924,7 +974,7 @@ function render() {
   else if (tab === prevShips && prevShips !== SHIPS_TAB) tab = SHIPS_TAB;
   else if (tab > PLAN_TAB) tab = PLAN_TAB;
   const f = MON[0], l = MON[MON.length - 1];
-  $('subTitle').textContent = `Leveringen GIGA Leopard, ${MN[f[1]].toLowerCase()} ${f[0]} t/m ${MN[l[1]].toLowerCase()} ${l[0]} · ${DIRTY ? 'niet gepubliceerd' : 'stand ' + fmtStamp(BASE)} · ${EDIT ? 'bewerken actief' : 'alleen lezen'}`;
+  $('subTitle').innerHTML = `Leveringen GIGA Leopard<span class="rng">, ${MN[f[1]].toLowerCase()} ${f[0]} t/m ${MN[l[1]].toLowerCase()} ${l[0]}</span> · ${DIRTY ? 'niet gepubliceerd' : 'stand ' + fmtStamp(BASE)} · ${EDIT ? 'bewerken actief' : 'alleen lezen'}`;
   const lastKey = monthKey(l[0], l[1]);
   const canRemove = MON.length > 1 && !S.deliveries.some(d => d.date.startsWith(lastKey));
   $('nav').innerHTML = TABS.map((t, i) => {
@@ -1752,21 +1802,30 @@ function planPanel() {
   let head, meta = '';
   if (ids.length === 1) {
     const id = ids[0], u = PLAN_BY_ID[id], x = S.units[id] || {};
-    head = `<h3>${id}</h3><div class="pp-sub">Veldhuisje ${u.hut} &middot; blok ${u.blok}</div>
-      <dl class="plan-dl"><dt>Levering en plaatsing gepland</dt><dd>${x.p ? fmtDate(x.p) : '-'}${unitOverdue(id) ? ' <span style="color:var(--bad);font-weight:500">(verstreken)</span>' : ''}</dd><dt>Geleverd en geplaatst op</dt><dd>${x.g || x.d ? fmtDate(x.g || x.d) : '-'}</dd></dl>`;
-    meta = EDIT
-      ? `<div class="mgrid">
-          <div><label class="lbl" for="pv-serial">Serienummer</label><input id="pv-serial" type="text" maxlength="120" placeholder="Voer serienummer in" value="${esc(x.serialNumber || '')}"></div>
-          <div><label class="lbl" for="pv-inspection">SharePoint-link ingangscontrole (PDF)</label><input id="pv-inspection" type="url" placeholder="https://...sharepoint.com/..." value="${esc(x.inspectionUrl || '')}"></div>
-          <div class="mact"><button class="btn pri" onclick="planSaveMeta('${id}')">Serienummer en documentlink opslaan</button>${sync}</div>
-        </div>`
-      : `<div class="ro">
-          <div><span>Serienummer:</span> <b>${x.serialNumber ? esc(x.serialNumber) : 'Nog niet geregistreerd'}</b></div>
-          <div><span>Ingangscontrole:</span> ${x.inspectionUrl ? `<a href="${esc(x.inspectionUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600">Open PDF-document ↗</a>` : '<span>Nog geen document gekoppeld</span>'}</div>
-        </div>`;
+    const col = BL[u.blok].c, od = unitOverdue(id), gDate = x.g || x.d || '';
+    const dStep = (key, label, cur, def, empty, extra) => {
+      const body = EDIT
+        ? `<label class="k" for="pv-${key}">${label}${extra}</label><input type="date" id="pv-${key}" value="${def}"><div class="row"><button class="btn pri" onclick="planSet('${key}')">Zet</button><button class="btn" title="Datum wissen" onclick="planSet('${key}', true)">Wis</button></div>`
+        : `<span class="k">${label}${extra}</span><span class="v${cur ? '' : ' no'}">${cur ? fmtDate(cur) : empty}</span>`;
+      return `<li class="${cur ? 'ok' : ''}">${body}</li>`;
+    };
+    const odTag = od ? ' <span style="color:var(--bad);font-weight:600">(verstreken)</span>' : '';
+    const steps = dStep('p', 'Gepland op', x.p, x.p || '', 'Nog niet gepland', odTag)
+      + dStep('g', 'Geleverd en geplaatst op', gDate, gDate || planToday(), 'Nog niet geleverd', '')
+      + `<li class="${x.serialNumber ? 'ok' : ''}">${EDIT
+          ? `<label class="k" for="pv-serial">Serienummer</label><input id="pv-serial" type="text" maxlength="120" placeholder="Voer serienummer in" value="${esc(x.serialNumber || '')}">`
+          : `<span class="k">Serienummer</span><span class="v${x.serialNumber ? '' : ' no'}">${x.serialNumber ? esc(x.serialNumber) : 'Nog niet geregistreerd'}</span>`}</li>`
+      + `<li class="${x.inspectionUrl ? 'ok' : ''}">${EDIT
+          ? `<label class="k" for="pv-inspection">Ingangscontrole (SharePoint-link naar PDF)</label><input id="pv-inspection" type="url" placeholder="https://...sharepoint.com/..." value="${esc(x.inspectionUrl || '')}">`
+          : `<span class="k">Ingangscontrole</span><span class="v${x.inspectionUrl ? '' : ' no'}">${x.inspectionUrl ? `<a href="${esc(x.inspectionUrl)}" target="_blank" rel="noopener noreferrer">Open PDF</a>` : 'Nog geen document gekoppeld'}</span>`}</li>`;
+    return `<div class="pp one${EDIT ? '' : ' ro'}" style="--blk:${col}">
+      <div class="pp-top"><div class="pp-info"><h3>${id}</h3><div class="pp-sub" style="margin:4px 0 0">Veldhuisje ${u.hut}, blok ${u.blok}</div></div><button class="btn" onclick="planClearSel()">Selectie wissen</button></div>
+      <ol class="trk">${steps}</ol>
+      ${EDIT ? `<div class="acts">${sync}<button class="btn pri" onclick="planSaveMeta('${id}')">Serienummer en documentlink opslaan</button></div>` : ''}
+    </div>`;
   } else {
     head = `<h3>${ids.length} units geselecteerd</h3><div class="pp-sub" style="margin-bottom:6px">Veldhuisje${huts.length > 1 ? 's' : ''} ${huts.join(', ')}</div>
-      <div class="pp-sub" style="margin:0 0 14px;font-size:12.5px">${PLAN_STATES.filter(([k]) => byState[k]).map(([k, l]) => `${byState[k]}&times; ${l.toLowerCase()}`).join(' &middot; ')}</div>`;
+      <div class="pp-sub" style="margin:0 0 14px;font-size:12.5px">${PLAN_STATES.filter(([k]) => byState[k]).map(([k, l]) => `${byState[k]}&times; ${l.toLowerCase()}`).join(', ')}</div>`;
     meta = `<p class="hint">Selecteer één unit om het serienummer en de ingangscontrole-link te bekijken of te wijzigen.</p>${sync ? `<div class="mact" style="display:flex;margin-top:12px">${sync}</div>` : ''}`;
   }
   const row = (key, label, def) => `<div><label class="lbl" for="pv-${key}">${label}</label><div class="row"><input type="date" id="pv-${key}" value="${def}" style="flex:1;min-width:0"><button class="btn pri" onclick="planSet('${key}')">Zet</button><button class="btn" title="Datum wissen" onclick="planSet('${key}', true)">Wis</button></div></div>`;
@@ -2081,12 +2140,12 @@ function dash() {
   const mooredFoot = mooredShips.length ? `<tfoot><tr><td class="font-medium">Totaal</td><td></td><td><b>${mooredShips.reduce((t, s) => t + s.cap, 0)}</b></td><td><b>${mooredShips.reduce((t, s) => t + bufferOf(s), 0)}</b></td><td><b>${mooredShips.reduce((t, s) => t + sum(S.deliveries.filter(d => d.shipId == s.id && d.status == 'Geleverd')), 0)}</b></td><td colspan="3"></td></tr></tfoot>` : '';
 
   return `<h1>Totaaloverzicht</h1>
-  ${cap < NEED ? `<div class="card p-3.5 mb-4" style="background:color-mix(in srgb,var(--warn) 8%,var(--card))"><b style="color:var(--warn)">Scheepscapaciteit te laag.</b> Bekend: ${cap} units, nodig: ${NEED}. Er ontbreken nog ${NEED - cap} units; voeg schepen toe op het tabblad Schepenlijst.</div>` : ''}
+  ${cap < NEED ? `<div class="card p-3.5 mb-4 warnbar" style="background:color-mix(in srgb,var(--warn) 8%,var(--card))"><span><b style="color:var(--warn)">Scheepscapaciteit te laag.</b> Bekend: ${cap} units, nodig: ${NEED}. Er ontbreken nog ${NEED - cap} units.</span><button class="btn" onclick="go(SHIPS_TAB)">Naar Schepenlijst</button></div>` : ''}
   <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 mb-5">${k.map(x => `<div class="card p-3 kpi"><span>${x[0]}</span><b>${x[1]}</b><span class="text-xs">${x[2]}</span></div>`).join('')}</div>
   <h2>Maandoverzicht</h2>
-  <div class="card overflow-x-auto mb-5"><table><thead><tr><th>Maand</th><th>Leverdagen</th><th>Gepland</th><th>Bevestigd</th><th>Geleverd</th><th>Maandtotaal</th></tr></thead><tbody>${mrows}</tbody></table></div>
+  <div class="card overflow-x-auto mb-5"><table class="num"><thead><tr><th>Maand</th><th>Leverdagen</th><th>Gepland</th><th>Bevestigd</th><th>Geleverd</th><th>Maandtotaal</th></tr></thead><tbody>${mrows}</tbody></table></div>
   <h2>Dagen boven de planningslimiet</h2>
-  <div class="card overflow-x-auto mb-2"><table><thead><tr><th>Datum</th><th>Totaal</th><th>Gepland</th><th>Bevestigd</th><th>Geleverd</th><th>Nog niet geleverd</th></tr></thead><tbody>${overLimitRows || '<tr><td colspan="6" class="text-xs" style="color:var(--mut)">Geen openstaande dagen boven de planningslimiet.</td></tr>'}</tbody></table></div>
+  <div class="card overflow-x-auto mb-2"><table class="num"><thead><tr><th>Datum</th><th>Totaal</th><th>Gepland</th><th>Bevestigd</th><th>Geleverd</th><th>Nog niet geleverd</th></tr></thead><tbody>${overLimitRows || '<tr><td colspan="6" class="text-xs" style="color:var(--mut)">Geen openstaande dagen boven de planningslimiet.</td></tr>'}</tbody></table></div>
   <p class="text-xs mb-5" style="color:var(--mut)">De planningslimiet van ${DAILY_PLAN_LIMIT} units geldt alleen voor de status Gepland. Bevestigde en geleverde aantallen mogen hoger uitkomen; deze tabel signaleert dagen met meer dan ${DAILY_PLAN_LIMIT} units zolang nog niet alle units zijn geleverd. Er geldt hiervoor geen vooraf ingestelde harde bovengrens.</p>
   <h2>Voortgang per commercieel blok</h2>
   <div class="grid md:grid-cols-3 gap-2.5 mb-5">${blocks}</div>
