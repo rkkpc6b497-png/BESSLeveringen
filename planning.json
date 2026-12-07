@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T06:52:52.898Z",
+  "updatedAt": "2026-12-07T09:10:05.704Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -377,78 +377,6 @@
       "status": "Gepland"
     },
     {
-      "id": "x8j3fcu7",
-      "date": "2027-01-22",
-      "units": 5,
-      "shipId": "x0t0hdov",
-      "hut": "5C",
-      "status": "Gepland"
-    },
-    {
-      "id": "xeswgfqg",
-      "date": "2027-02-15",
-      "units": 4,
-      "shipId": "xbmo9j71",
-      "hut": "3D",
-      "status": "Gepland"
-    },
-    {
-      "id": "x9gbtume",
-      "date": "2027-02-16",
-      "units": 8,
-      "shipId": "x9qxg5tx",
-      "hut": "3D",
-      "status": "Gepland"
-    },
-    {
-      "id": "xfqy5vk1",
-      "date": "2027-02-17",
-      "units": 8,
-      "shipId": "x9qxg5tx",
-      "hut": "3D",
-      "status": "Gepland"
-    },
-    {
-      "id": "xdxh9yty",
-      "date": "2027-02-18",
-      "units": 8,
-      "shipId": "x9qxg5tx",
-      "hut": "3D",
-      "status": "Gepland"
-    },
-    {
-      "id": "xnux4sjb",
-      "date": "2027-02-19",
-      "units": 8,
-      "shipId": "x9qxg5tx",
-      "hut": "3C",
-      "status": "Gepland"
-    },
-    {
-      "id": "xia28c59",
-      "date": "2027-02-22",
-      "units": 8,
-      "shipId": "x9qxg5tx",
-      "hut": "3C",
-      "status": "Gepland"
-    },
-    {
-      "id": "xf88ibqb",
-      "date": "2027-02-23",
-      "units": 8,
-      "shipId": "x9qxg5tx",
-      "hut": "3C",
-      "status": "Gepland"
-    },
-    {
-      "id": "xpbk837t",
-      "date": "2027-02-24",
-      "units": 4,
-      "shipId": "x9qxg5tx",
-      "hut": "3C",
-      "status": "Gepland"
-    },
-    {
       "id": "xv46q18q",
       "date": "2027-01-21",
       "units": 6,
@@ -462,6 +390,14 @@
       "units": 4,
       "shipId": "x7kgzw5y",
       "hut": "5B",
+      "status": "Gepland"
+    },
+    {
+      "id": "x8j3fcu7",
+      "date": "2027-01-22",
+      "units": 5,
+      "shipId": "x0t0hdov",
+      "hut": "5C",
       "status": "Gepland"
     },
     {
@@ -542,6 +478,70 @@
       "units": 10,
       "shipId": "xbmo9j71",
       "hut": "5D",
+      "status": "Gepland"
+    },
+    {
+      "id": "xeswgfqg",
+      "date": "2027-02-15",
+      "units": 4,
+      "shipId": "xbmo9j71",
+      "hut": "3D",
+      "status": "Gepland"
+    },
+    {
+      "id": "x9gbtume",
+      "date": "2027-02-16",
+      "units": 8,
+      "shipId": "x9qxg5tx",
+      "hut": "3D",
+      "status": "Gepland"
+    },
+    {
+      "id": "xfqy5vk1",
+      "date": "2027-02-17",
+      "units": 8,
+      "shipId": "x9qxg5tx",
+      "hut": "3D",
+      "status": "Gepland"
+    },
+    {
+      "id": "xdxh9yty",
+      "date": "2027-02-18",
+      "units": 8,
+      "shipId": "x9qxg5tx",
+      "hut": "3D",
+      "status": "Gepland"
+    },
+    {
+      "id": "xnux4sjb",
+      "date": "2027-02-19",
+      "units": 8,
+      "shipId": "x9qxg5tx",
+      "hut": "3C",
+      "status": "Gepland"
+    },
+    {
+      "id": "xia28c59",
+      "date": "2027-02-22",
+      "units": 8,
+      "shipId": "x9qxg5tx",
+      "hut": "3C",
+      "status": "Gepland"
+    },
+    {
+      "id": "xf88ibqb",
+      "date": "2027-02-23",
+      "units": 8,
+      "shipId": "x9qxg5tx",
+      "hut": "3C",
+      "status": "Gepland"
+    },
+    {
+      "id": "xpbk837t",
+      "date": "2027-02-24",
+      "units": 4,
+      "shipId": "x9qxg5tx",
+      "hut": "3C",
       "status": "Gepland"
     }
   ],
