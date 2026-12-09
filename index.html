@@ -240,6 +240,8 @@
     .trk.docs{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
     @media(max-width:760px){.trk.docs{grid-template-columns:minmax(0,1fr)}}
     #nav>.tab:nth-child(2){margin-right:12px}
+    .delrow .chk{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--pp-lbl);cursor:pointer}
+    .delrow .chk input{width:16px;height:16px;margin:0}
 </style>
 </head>
 <body>
@@ -1097,7 +1099,7 @@ function card(d) {
   return `<div class="dc" style="--c:${b ? BL[b].c : '#888'}" onclick="openM('${d.date}','${d.id}')">
     <b>${d.units} units</b> &middot; ${s ? esc(s.name) : '?'}${mooredTag}<br>
     ${d.hut} &middot; ${b || ''}
-    ${(() => { const us = delUnits(d.id), n = us.filter(u => isPlaced(u.id)).length, o = us.filter(u => unitState(u.id) === 'onsite').length; return us.length ? `<div class="dcl" onclick="event.stopPropagation();showDelUnits('${d.id}')">${n} van ${d.units} geplaatst${o ? `, ${o} op locatie` : ''}</div>` : (EDIT ? `<div class="dcl" onclick="event.stopPropagation();showDelUnits('${d.id}')">Units koppelen</div>` : ''); })()}
+    ${(() => { const us = delUnits(d.id), n = us.filter(u => isPlaced(u.id)).length, o = us.filter(u => unitState(u.id) === 'onsite').length; return us.length ? `<div class="dcl" onclick="event.stopPropagation();showDelUnits('${d.id}')">${n} van ${d.units} geplaatst${o ? `, ${o} op locatie` : ''}${us.some(u => u.hut !== d.hut) ? `, ${us.filter(u => u.hut !== d.hut).length} afwijkend` : ''}</div>` : (EDIT ? `<div class="dcl" onclick="event.stopPropagation();showDelUnits('${d.id}')">Units koppelen</div>` : ''); })()}
     <button class="st ${d.status}" title="Status doorzetten" onclick="event.stopPropagation();adv('${d.id}')">${d.status}</button>
   </div>`;
 }
@@ -1805,6 +1807,14 @@ function planLink(add) {
   if (!ed()) return;
   const v = ($('pv-del') || {}).value || '';
   if (add && !v) return toast('Kies eerst een levering.');
+  if (add) {
+    const d = S.deliveries.find(q => q.id == v);
+    if (!d) return toast('Deze levering bestaat niet meer.');
+    const huts = new Set([...PV.sel].map(id => PLAN_BY_ID[id].hut));
+    if (!huts.has(d.hut) && !PV.linkAll) return toast(`Deze levering is voor veldhuisje ${d.hut}. Vink "andere veldhuisjes" aan om af te wijken.`);
+    const have = delUnits(v).filter(u => !PV.sel.has(u.id)).length;
+    if (have + PV.sel.size > d.units) return toast(`Deze levering heeft ${d.units} units en ${have} zijn al gekoppeld. Met ${PV.sel.size} erbij zijn dat er ${have + PV.sel.size}.`);
+  }
   PV.sel.forEach(id => {
     const x = Object.assign({}, S.units[id]);
     if (add) x.del = v; else delete x.del;
@@ -1816,13 +1826,19 @@ function planLink(add) {
   toast(add ? `${PV.sel.size} ${PV.sel.size === 1 ? 'unit' : 'units'} aan de levering gekoppeld.` : 'Koppeling verwijderd.');
 }
 function planDelBlock(ids) {
+  const huts = new Set(ids.map(id => PLAN_BY_ID[id].hut));
   const cur = [...new Set(ids.map(id => (S.units[id] || {}).del).filter(Boolean))];
   const dels = cur.map(i => S.deliveries.find(d => d.id == i)).filter(Boolean);
-  const info = dels.length ? dels.map(d => `<a class="lnk" onclick="go(monthTab('${d.date}'))">${esc(delLabel(d))}</a>`).join('<br>') : 'Nog niet aan een levering gekoppeld';
+  const dev = ids.filter(id => { const d = S.deliveries.find(q => q.id == (S.units[id] || {}).del); return d && d.hut !== PLAN_BY_ID[id].hut; }).length;
+  const warn = dev ? ` <span style="color:var(--warn)">(${dev === 1 && ids.length === 1 ? 'levering is voor een ander veldhuisje' : dev + ' units met levering voor een ander veldhuisje'})</span>` : '';
+  const info = dels.length ? dels.map(d => `<a class="lnk" onclick="go(monthTab('${d.date}'))">${esc(delLabel(d))}</a>`).join('<br>') + warn : 'Nog niet aan een levering gekoppeld';
   if (!EDIT) return `<div class="delrow"><span class="k">Levering</span><span>${info}</span></div>`;
   const pre = PV.linkDel || cur[0];
-  const opts = S.deliveries.slice().sort((a, b) => a.date.localeCompare(b.date)).map(d => `<option value="${d.id}" ${d.id == pre ? 'selected' : ''}>${esc(delLabel(d))}, ${delUnits(d.id).length} gekoppeld</option>`).join('');
-  return `<div class="delrow edit"><div><label class="k" for="pv-del">Levering voor ${ids.length === 1 ? 'deze unit' : ids.length + ' units'}</label><select id="pv-del"><option value="">Kies een levering</option>${opts}</select></div><div class="row"><button class="btn" onclick="planLink(true)">Koppel</button><button class="btn" onclick="planLink(false)">Ontkoppel</button></div><div class="hint">${info}</div></div>`;
+  const sorted = S.deliveries.slice().sort((a, b) => a.date.localeCompare(b.date));
+  const opt = d => `<option value="${d.id}" ${d.id == pre ? 'selected' : ''}>${esc(delLabel(d))}, ${delUnits(d.id).length} van ${d.units} gekoppeld</option>`;
+  const same = sorted.filter(d => huts.has(d.hut)).map(opt).join('');
+  const other = PV.linkAll ? `<optgroup label="Andere veldhuisjes (afwijking)">${sorted.filter(d => !huts.has(d.hut)).map(opt).join('')}</optgroup>` : '';
+  return `<div class="delrow edit"><div><label class="k" for="pv-del">Levering voor ${ids.length === 1 ? 'deze unit' : ids.length + ' units'} (veldhuisje ${[...huts].join(', ')})</label><select id="pv-del"><option value="">Kies een levering</option>${same}${other}</select></div><div class="row"><button class="btn" onclick="planLink(true)">Koppel</button><button class="btn" onclick="planLink(false)">Ontkoppel</button></div><label class="chk"><input type="checkbox" ${PV.linkAll ? 'checked' : ''} onchange="PV.linkAll=this.checked;render()"> Ook leveringen van andere veldhuisjes tonen (afwijking)</label><div class="hint">${info}</div></div>`;
 }
 function planSyncDeliveries() {
   if (!ed()) return;
