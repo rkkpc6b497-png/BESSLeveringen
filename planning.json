@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:40:36.992Z",
+  "updatedAt": "2026-12-09T10:40:43.840Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -920,7 +920,8 @@
       "p": "2026-12-08",
       "g": "2026-12-08",
       "serialNumber": "TG7262540001HF",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Alpha%20BP31-1B%20_%202026-12-08T14_27_10Z.pdf?d=w93b2ff577ff448e68e150bb9c4f3c753&csf=1&web=1&e=gvm3kd"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Alpha%20BP31-1B%20_%202026-12-08T14_27_10Z.pdf?d=w93b2ff577ff448e68e150bb9c4f3c753&csf=1&web=1&e=gvm3kd",
+      "del": "x6804383"
     },
     "BP32-1B": {
       "p": "2026-12-08",
