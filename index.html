@@ -1485,6 +1485,9 @@ const PLAN_STATES = [
 const PV = { root: null, svg: null, box: null, rects: {}, vb: { x: PLAN_VB[0], y: PLAN_VB[1], w: PLAN_VB[2] }, sel: new Set(), tool: 'pan', filter: null, ptrs: new Map(), raf: 0, fitted: false, drag: null, pinch: null };
 
 const planToday = () => { const n = new Date(); return ds(n.getFullYear(), n.getMonth(), n.getDate()); };
+const unitDel = id => { const u = S.units[id]; return (u && u.del && S.deliveries.find(d => d.id == u.del)) || null; };
+const planDate = id => { const u = S.units[id], d = unitDel(id); return (u && u.p) || (d && d.status === 'Bevestigd' ? d.date : ''); };
+const planDerived = id => { const u = S.units[id]; return !!(u && !u.p && planDate(id)); };
 function unitState(id) {
   const u = S.units[id];
   if (!u) return 'none';
@@ -1492,18 +1495,22 @@ function unitState(id) {
   if (u.conn) return 'connected';
   if (u.g || u.d) return 'done';
   if (u.loc) return 'onsite';
+  const d = unitDel(id);
+  if (d && d.status === 'Geleverd') return 'onsite';
   if (u.p) return 'planned';
+  if (d && d.status === 'Bevestigd') return 'planned';
   return 'none';
 }
 const isPlaced = id => { const u = S.units[id]; return !!(u && (u.g || u.d || u.conn || u.live)); };
-const unitOverdue = id => { const u = S.units[id]; return !!(u && u.p && !u.g && !u.d && !u.loc && u.p < planToday()); };
+const unitOverdue = id => unitState(id) === 'planned' && planDate(id) < planToday();
 function planStateText(id) {
   const u = S.units[id] || {};
   if (u.live) return 'In bedrijf ' + fmtDate(u.live);
   if (u.conn) return 'Aangesloten ' + fmtDate(u.conn);
   if (u.g || u.d) return 'Geleverd en geplaatst ' + fmtDate(u.g || u.d);
   if (u.loc) return 'Op locatie, niet geplaatst (' + u.loc + ')';
-  if (u.p) return 'Gepland ' + fmtDate(u.p);
+  if (unitState(id) === 'onsite') return 'Op locatie, niet geplaatst (geleverd volgens agenda)';
+  if (planDate(id)) return 'Gepland ' + fmtDate(planDate(id)) + (planDerived(id) ? ' (bevestigd in agenda)' : '');
   return 'Niet gepland';
 }
 function planCounts() {
@@ -1724,7 +1731,7 @@ function planSelectHut(h) {
   const m = $('pvmount'); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function planSelectDate(d) {
-  const us = PLAN_UNITS.filter(u => { const x = S.units[u.id]; return x && x.p === d && !x.g; });
+  const us = PLAN_UNITS.filter(u => { const x = S.units[u.id]; return x && planDate(u.id) === d && !isPlaced(u.id) && unitState(u.id) === 'planned'; });
   if (!us.length) return;
   PV.sel = new Set(us.map(u => u.id));
   planToRect(planBBox(us), 0.3);
@@ -1868,7 +1875,7 @@ function planSyncDeliveries() {
 }
 function planRows() {
   const f = v => v ? fmtDate(v) : '';
-  return PLAN_UNITS.map(u => { const x = S.units[u.id] || {}; return [u.id, u.hut, u.blok, f(x.p), f(x.g || x.d), f(x.conn), f(x.live), PLAN_STATES.find(s => s[0] === unitState(u.id))[1], x.serialNumber || '', x.inspectionUrl || '']; });
+  return PLAN_UNITS.map(u => { const x = S.units[u.id] || {}; return [u.id, u.hut, u.blok, f(planDate(u.id)), f(x.g || x.d), f(x.conn), f(x.live), PLAN_STATES.find(s => s[0] === unitState(u.id))[1], x.serialNumber || '', x.inspectionUrl || '']; });
 }
 function planCSV() {
   const rows = [['Unit', 'Veldhuisje', 'Blok', 'Gepland op', 'Geleverd en geplaatst op', 'Aangesloten op', 'In bedrijf op', 'Status', 'Serienummer', 'Ingangscontrole PDF'], ...planRows()];
@@ -1879,7 +1886,7 @@ function planCSV() {
 function planHutCard(h) {
   const us = PLAN_UNITS.filter(u => u.hut === h), n = us.length;
   let done = 0, planned = 0;
-  us.forEach(u => { const x = S.units[u.id] || {}; if (x.g || x.d) done++; else if (x.p) planned++; });
+  us.forEach(u => { const x = S.units[u.id] || {}; if (x.g || x.d) done++; else if (unitState(u.id) === 'planned') planned++; });
   const fromDel = S.deliveries.filter(d => d.hut === h && d.status === 'Geleverd').reduce((t, d) => t + d.units, 0);
   return `<div class="card p-3">
     <div class="flex justify-between items-center"><b>${h}</b><span class="text-xs" style="color:var(--mut)">Blok ${PLAN_BLOK[h]}</span></div>
@@ -1891,7 +1898,7 @@ function planHutCard(h) {
 }
 function planAgenda() {
   const by = {};
-  PLAN_UNITS.forEach(u => { const x = S.units[u.id]; if (x && x.p && !x.g && !x.d) (by[x.p] = by[x.p] || []).push(u); });
+  PLAN_UNITS.forEach(u => { const pd = planDate(u.id); if (pd && unitState(u.id) === 'planned') (by[pd] = by[pd] || []).push(u); });
   const dates = Object.keys(by).sort();
   if (!dates.length) return `<p class="text-sm mb-5" style="color:var(--mut)">Nog geen leveringen en plaatsingen gepland. Selecteer units op de tekening en kies een geplande datum.</p>`;
   const today = planToday();
@@ -1919,8 +1926,8 @@ function planPanel() {
       return `<li class="${cur ? 'ok' : ''}">${body}</li>`;
     };
     const odTag = od ? ' <span style="color:var(--bad);font-weight:500">(verstreken)</span>' : '';
-    const steps = dStep('p', 'Gepland op', x.p, x.p || '', 'Nog niet gepland', odTag)
-      + dStep('g', 'Geleverd en geplaatst op', gDate, gDate || planToday(), x.loc ? 'Nog niet geplaatst' : 'Nog niet geleverd', '')
+    const steps = dStep('p', 'Gepland op', planDate(id), planDate(id), 'Nog niet gepland', odTag + (planDerived(id) ? ' <span style="color:var(--pp-lbl)">(volgens agenda)</span>' : ''))
+      + dStep('g', 'Geleverd en geplaatst op', gDate, gDate || planToday(), (x.loc || unitState(id) === 'onsite') ? 'Nog niet geplaatst' : 'Nog niet geleverd', '')
       + dStep('conn', 'Aangesloten op', x.conn, x.conn || (gDate ? planToday() : ''), 'Nog niet aangesloten', '')
       + dStep('live', 'In bedrijf op', x.live, x.live || (x.conn ? planToday() : ''), 'Nog niet in bedrijf', '');
     const docs = `<li class="${x.serialNumber ? 'ok' : ''}">${EDIT
@@ -1934,7 +1941,7 @@ function planPanel() {
       <ol class="trk">${steps}</ol>
       <ol class="trk docs">${docs}</ol>
       ${planDelBlock(ids)}
-      ${x.loc && !gDate && !EDIT ? `<p class="hint locnote"><b>Op locatie, niet geplaatst:</b> ${esc(x.loc)}${x.locNote ? '. ' + esc(x.locNote) : ''}</p>` : ''}
+      ${(x.loc || unitState(id) === 'onsite') && !gDate && !EDIT ? `<p class="hint locnote"><b>Op locatie, niet geplaatst:</b> ${x.loc ? esc(x.loc) + (x.locNote ? '. ' + esc(x.locNote) : '') : 'geleverd volgens de agenda, nog niet geplaatst'}</p>` : ''}
       ${EDIT && !gDate ? `<div class="locrow"><div><label class="k" for="pv-loc">Staat nu op (niet geplaatst)</label><input id="pv-loc" type="text" maxlength="80" placeholder="Bijvoorbeeld dwars bij 1D" value="${esc(x.loc || '')}"></div><div><label class="k" for="pv-locnote">Reden</label><input id="pv-locnote" type="text" maxlength="160" placeholder="Bijvoorbeeld verkeerd geladen" value="${esc(x.locNote || '')}"></div><div class="row"><button class="btn" onclick="planSetLoc('${id}')">Zet op locatie</button>${x.loc ? `<button class="btn" onclick="planSetLoc('${id}', true)">Wis</button>` : ''}</div></div>` : ''}
       ${EDIT ? `<div class="acts">${sync}<button class="btn pri" onclick="planSaveMeta('${id}')">Serienummer en documentlink opslaan</button></div>` : ''}
     </div>`;
@@ -2244,7 +2251,7 @@ function dash() {
   const mooredFoot = mooredShips.length ? `<tfoot><tr><td class="font-medium">Totaal</td><td></td><td><b>${mooredShips.reduce((t, s) => t + s.cap, 0)}</b></td><td><b>${mooredShips.reduce((t, s) => t + bufferOf(s), 0)}</b></td><td><b>${mooredShips.reduce((t, s) => t + sum(S.deliveries.filter(d => d.shipId == s.id && d.status == 'Geleverd')), 0)}</b></td><td colspan="3"></td></tr></tfoot>` : '';
 
   return `<h1>Totaaloverzicht</h1>
-  ${(() => { const us = PLAN_UNITS.filter(u => unitState(u.id) === 'onsite'); return us.length ? `<div class="card p-3.5 mb-4 warnbar"><span><b>${us.length} ${us.length === 1 ? 'unit' : 'units'} op locatie, nog niet geplaatst:</b> ${us.map(u => `${u.id} (blok ${u.blok}, ${esc((S.units[u.id] || {}).loc || '')})`).join('; ')}. Telt pas mee in de voortgang na plaatsing.</span><button class="btn" onclick="go(PLAN_TAB)">Naar plattegrond</button></div>` : ''; })()}
+  ${(() => { const us = PLAN_UNITS.filter(u => unitState(u.id) === 'onsite'); return us.length ? `<div class="card p-3.5 mb-4 warnbar"><span><b>${us.length} ${us.length === 1 ? 'unit' : 'units'} op locatie, nog niet geplaatst:</b> ${us.slice(0, 6).map(u => { const l = (S.units[u.id] || {}).loc; return `${u.id} (blok ${u.blok}${l ? ', ' + esc(l) : ''})`; }).join('; ')}${us.length > 6 ? ` en ${us.length - 6} andere` : ''}. Telt pas mee in de voortgang na plaatsing.</span><button class="btn" onclick="go(PLAN_TAB)">Naar plattegrond</button></div>` : ''; })()}
   ${cap < NEED ? `<div class="card p-3.5 mb-4 warnbar" style="background:color-mix(in srgb,var(--warn) 8%,var(--card))"><span><b style="color:var(--warn)">Scheepscapaciteit te laag.</b> Bekend: ${cap} units, nodig: ${NEED}. Er ontbreken nog ${NEED - cap} units.</span><button class="btn" onclick="go(SHIPS_TAB)">Naar Schepenlijst</button></div>` : ''}
   <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 mb-5">${k.map(x => `<div class="card p-3 kpi"><span>${x[0]}</span><b>${x[1]}</b><span class="text-xs">${x[2]}</span></div>`).join('')}</div>
   <h2>Maandoverzicht</h2>
