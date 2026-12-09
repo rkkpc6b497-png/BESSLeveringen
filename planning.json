@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:40:43.840Z",
+  "updatedAt": "2026-12-09T10:42:57.991Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -374,7 +374,7 @@
       "units": 10,
       "shipId": "x7kgzw5y",
       "hut": "5B",
-      "status": "Gepland"
+      "status": "Bevestigd"
     },
     {
       "id": "xv46q18q",
@@ -920,15 +920,13 @@
       "p": "2026-12-08",
       "g": "2026-12-08",
       "serialNumber": "TG7262540001HF",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Alpha%20BP31-1B%20_%202026-12-08T14_27_10Z.pdf?d=w93b2ff577ff448e68e150bb9c4f3c753&csf=1&web=1&e=gvm3kd",
-      "del": "x6804383"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Alpha%20BP31-1B%20_%202026-12-08T14_27_10Z.pdf?d=w93b2ff577ff448e68e150bb9c4f3c753&csf=1&web=1&e=gvm3kd"
     },
     "BP32-1B": {
       "p": "2026-12-08",
       "g": "2026-12-08",
       "serialNumber": "TG7262540001T3",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Alpha%20BP32-1B%20_%202026-12-08T14_28_53Z.pdf?d=w96556cc15320459eb07dab1a151e1d5d&csf=1&web=1&e=OenBzL",
-      "del": "x6804383"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Alpha%20BP32-1B%20_%202026-12-08T14_28_53Z.pdf?d=w96556cc15320459eb07dab1a151e1d5d&csf=1&web=1&e=OenBzL"
     },
     "BP15-1C": {
       "p": "2026-12-08",
@@ -950,22 +948,19 @@
       "p": "2026-12-08",
       "g": "2026-12-08",
       "serialNumber": "TG72625600002B",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP18-1C%20_%202026-12-08T14_34_53Z.pdf?d=w794489f918904864a12070b5dc2708c4&csf=1&web=1&e=w4TQkD",
-      "del": "xitv823z"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP18-1C%20_%202026-12-08T14_34_53Z.pdf?d=w794489f918904864a12070b5dc2708c4&csf=1&web=1&e=w4TQkD"
     },
     "BP19-1C": {
       "p": "2026-12-08",
       "g": "2026-12-08",
       "serialNumber": "TG7262570000WA",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP19-1C%20_%202026-12-08T14_33_06Z.pdf?d=wffffbefd4bf1414aa4e61764dd364856&csf=1&web=1&e=Ubyuck",
-      "del": "xitv823z"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP19-1C%20_%202026-12-08T14_33_06Z.pdf?d=wffffbefd4bf1414aa4e61764dd364856&csf=1&web=1&e=Ubyuck"
     },
     "BP20-1C": {
       "p": "2026-12-08",
       "g": "2026-12-08",
       "serialNumber": "TG7262560000JM",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP20-1C%20_%202026-12-08T14_31_02Z.pdf?d=w18a2bd8eb30145419593bb2740b613b7&csf=1&web=1&e=Ep2UBy",
-      "del": "xitv823z"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP20-1C%20_%202026-12-08T14_31_02Z.pdf?d=w18a2bd8eb30145419593bb2740b613b7&csf=1&web=1&e=Ep2UBy"
     },
     "BP07-1C": {
       "p": "2026-12-09"
@@ -1193,24 +1188,6 @@
     },
     "BP24-5B": {
       "del": "xs8uyv1x"
-    },
-    "BP23-5B": {
-      "del": "xv46q18q"
-    },
-    "BP22-5B": {
-      "del": "xv46q18q"
-    },
-    "BP21-5B": {
-      "del": "xv46q18q"
-    },
-    "BP13-5B": {
-      "del": "xv46q18q"
-    },
-    "BP14-5B": {
-      "del": "xv46q18q"
-    },
-    "BP15-5B": {
-      "del": "xv46q18q"
     }
   }
 }
