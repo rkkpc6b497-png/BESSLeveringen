@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:37:56.835Z",
+  "updatedAt": "2026-12-09T10:38:03.009Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -1170,6 +1170,12 @@
     "BP24-3A": {
       "loc": "In buffer op 1D",
       "locNote": "Logistieke error"
+    },
+    "BP20-5B": {
+      "del": "xs8uyv1x"
+    },
+    "BP19-5B": {
+      "del": "xs8uyv1x"
     }
   }
 }
