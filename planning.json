@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T13:38:01.882Z",
+  "updatedAt": "2026-12-09T05:56:54.986Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -213,7 +213,7 @@
       "hut": "1C",
       "id": "xitv823z",
       "shipId": "s3",
-      "status": "Bevestigd",
+      "status": "Geleverd",
       "units": 6
     },
     {
