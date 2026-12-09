@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:49:13.114Z",
+  "updatedAt": "2026-12-09T10:49:26.664Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -605,43 +605,50 @@
       "g": "2026-11-11",
       "serialNumber": "TG72625300005N",
       "p": "2026-11-11",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Alpha%20BP09-1B%20_%202026-11-26T15_43_23Z.pdf?d=wfef32c5a391440df957ca015a27ae525&csf=1&web=1&e=nxPyLh"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Alpha%20BP09-1B%20_%202026-11-26T15_43_23Z.pdf?d=wfef32c5a391440df957ca015a27ae525&csf=1&web=1&e=nxPyLh",
+      "del": "xsum242g"
     },
     "BP10-1A": {
       "g": "2026-11-11",
       "serialNumber": "TG7262520001HW",
       "p": "2026-11-11",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP10-1A%20_%202026-11-11T14_29_41Z.pdf?d=w08a290d7bc614dbd952062c36a88819e&csf=1&web=1&e=Gr97qz"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP10-1A%20_%202026-11-11T14_29_41Z.pdf?d=w08a290d7bc614dbd952062c36a88819e&csf=1&web=1&e=Gr97qz",
+      "del": "xsum242g"
     },
     "BP12-1A": {
       "g": "2026-11-11",
       "serialNumber": "TG7262520001NB",
       "p": "2026-11-11",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP12-1A%20_%202026-11-11T14_26_43Z.pdf?d=w2737e35828b8482587b994677af20f74&csf=1&web=1&e=ZIACil"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP12-1A%20_%202026-11-11T14_26_43Z.pdf?d=w2737e35828b8482587b994677af20f74&csf=1&web=1&e=ZIACil",
+      "del": "xsum242g"
     },
     "BP13-1A": {
       "g": "2026-11-11",
       "serialNumber": "TG72625300009E",
       "p": "2026-11-11",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP13-1A%20_%202026-11-11T09_44_12Z.pdf?d=w9e23db8b44ff4071ae24bc49160197be&csf=1&web=1&e=5RDndw"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP13-1A%20_%202026-11-11T09_44_12Z.pdf?d=w9e23db8b44ff4071ae24bc49160197be&csf=1&web=1&e=5RDndw",
+      "del": "xsum242g"
     },
     "BP14-1A": {
       "g": "2026-11-11",
       "serialNumber": "TG7262530001C6",
       "p": "2026-11-11",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP14-1A%20_%202026-11-11T09_42_22Z.pdf?d=wcc152516e485467bb8f82fd852cc8acb&csf=1&web=1&e=87asu9"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP14-1A%20_%202026-11-11T09_42_22Z.pdf?d=wcc152516e485467bb8f82fd852cc8acb&csf=1&web=1&e=87asu9",
+      "del": "xsum242g"
     },
     "BP15-1A": {
       "g": "2026-11-11",
       "serialNumber": "TG7262520001TV",
       "p": "2026-11-11",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP15-1A%20_%202026-11-11T14_23_52Z.pdf?d=w57a1014f230c4426b77f75a6a6c2c04d&csf=1&web=1&e=CkacJD"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP15-1A%20_%202026-11-11T14_23_52Z.pdf?d=w57a1014f230c4426b77f75a6a6c2c04d&csf=1&web=1&e=CkacJD",
+      "del": "xsum242g"
     },
     "BP16-1A": {
       "g": "2026-11-11",
       "serialNumber": "TG726253000162",
       "p": "2026-11-11",
-      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP16-1A%20_%202026-11-11T09_46_26Z.pdf?d=w7cf34fa1fb9e4aeb985d96c7197a811f&csf=1&web=1&e=zp55b1"
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20BP16-1A%20_%202026-11-11T09_46_26Z.pdf?d=w7cf34fa1fb9e4aeb985d96c7197a811f&csf=1&web=1&e=zp55b1",
+      "del": "xsum242g"
     },
     "BP11-1A": {
       "g": "2026-11-12",
