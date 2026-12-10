@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T13:29:24.472Z",
+  "updatedAt": "2026-12-10T07:02:00.271Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -39,7 +39,7 @@
       "mmsi": "636024272"
     },
     {
-      "arrived": false,
+      "arrived": true,
       "cap": 32,
       "departed": false,
       "id": "s5",
