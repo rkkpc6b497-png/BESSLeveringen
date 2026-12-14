@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T11:28:03.978Z",
+  "updatedAt": "2026-12-14T11:28:37.121Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -270,7 +270,7 @@
       "id": "xdgu5z96",
       "shipId": "s4",
       "status": "Bevestigd",
-      "units": 4
+      "units": 2
     },
     {
       "date": "2026-12-15",
