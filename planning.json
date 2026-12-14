@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T10:41:45.701Z",
+  "updatedAt": "2026-12-14T10:43:04.858Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -1211,7 +1211,8 @@
     },
     "BP10-1D": {
       "p": "2026-12-14",
-      "del": "xdgu5z96"
+      "del": "xdgu5z96",
+      "g": "2026-12-14"
     },
     "BP11-1D": {
       "p": "2026-12-14",
@@ -1370,8 +1371,8 @@
       "del": "xs8uyv1x"
     },
     "BP24-3A": {
-      "g": "2026-12-14",
-      "serialNumber": "TG7262700001N1"
+      "loc": "In buffer op 1D",
+      "locNote": "Logistieke error"
     },
     "BP20-5B": {
       "del": "xs8uyv1x"
