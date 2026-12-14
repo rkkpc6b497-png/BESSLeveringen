@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T11:30:20.810Z",
+  "updatedAt": "2026-12-14T11:30:25.348Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -262,7 +262,7 @@
       "id": "xnrab394",
       "shipId": "s6",
       "status": "Geleverd",
-      "units": 4
+      "units": 2
     },
     {
       "date": "2026-12-14",
