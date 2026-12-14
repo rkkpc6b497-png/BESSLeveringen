@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T13:58:32.143Z",
+  "updatedAt": "2026-12-14T06:00:38.482Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -41,7 +41,7 @@
     {
       "arrived": true,
       "cap": 32,
-      "departed": false,
+      "departed": true,
       "id": "s5",
       "name": "MSC Sahara XVI",
       "trackingUrl": "https://www.marinetraffic.com/en/ais/home/shipid:10060855/zoom:13",
