@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T11:32:27.809Z",
+  "updatedAt": "2026-12-14T14:02:47.626Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -326,7 +326,7 @@
       "id": "xlyd1ni8",
       "shipId": "s6",
       "status": "Gepland",
-      "units": 4
+      "units": 3
     },
     {
       "date": "2027-01-11",
