@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T14:02:47.626Z",
+  "updatedAt": "2026-12-14T14:03:03.106Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -543,6 +543,14 @@
       "shipId": "x9qxg5tx",
       "hut": "3C",
       "status": "Gepland"
+    },
+    {
+      "id": "xju7yu8t",
+      "date": "2026-12-14",
+      "units": 1,
+      "shipId": "s6",
+      "hut": "3A",
+      "status": "Geleverd"
     }
   ],
   "units": {
