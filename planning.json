@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T10:49:27.434Z",
+  "updatedAt": "2026-12-14T11:26:47.289Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -269,7 +269,7 @@
       "hut": "1D",
       "id": "xdgu5z96",
       "shipId": "s4",
-      "status": "Bevestigd",
+      "status": "Geleverd",
       "units": 4
     },
     {
