@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T14:03:20.059Z",
+  "updatedAt": "2026-12-14T14:05:11.372Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -1384,7 +1384,8 @@
     "BP24-3A": {
       "g": "2026-12-14",
       "serialNumber": "TG7262700001N1",
-      "del": "xju7yu8t"
+      "del": "xju7yu8t",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Charlie%20(D)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Charlie%20BP24-3A%20_%202026-12-07T14_11_55Z.pdf?d=wbaddd1c9bfd64243a859310363e7057a&csf=1&web=1&e=Svi0ku"
     },
     "BP20-5B": {
       "del": "xs8uyv1x"
