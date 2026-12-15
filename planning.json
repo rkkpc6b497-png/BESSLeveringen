@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:48:28.224Z",
+  "updatedAt": "2026-12-15T09:50:48.256Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -934,7 +934,8 @@
       "p": "2026-12-07",
       "g": "2026-12-07",
       "serialNumber": "TG7262540001PP",
-      "del": "x2hymlhx"
+      "del": "x2hymlhx",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Alpha%20(A)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Alpha%20BP23-1B%20_%202026-12-07T11_52_27Z.pdf?d=w5537d64043c84822b2f67bfbbd732435&csf=1&web=1&e=C138pk"
     },
     "BP24-1B": {
       "p": "2026-12-07",
@@ -1154,7 +1155,8 @@
     "BP15-1D": {
       "del": "x643qwmx",
       "g": "2026-12-14",
-      "serialNumber": "TG726258000111"
+      "serialNumber": "TG726258000111",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP15-1D%20_%202026-12-14T13_12_41Z.pdf?d=wdde87a2451bc4c17870fa134369d1fc9&csf=1&web=1&e=kNqlXf"
     },
     "BP16-1D": {
       "p": "2026-12-11",
@@ -1221,19 +1223,22 @@
       "p": "2026-12-14",
       "del": "xdgu5z96",
       "g": "2026-12-14",
-      "serialNumber": "TG72625700019C"
+      "serialNumber": "TG72625700019C",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP09-1D%20_%202026-12-14T13_26_24Z.pdf?d=wbc821bc60c144e7e9cb2bd59f69de249&csf=1&web=1&e=ahR0Rs"
     },
     "BP10-1D": {
       "p": "2026-12-14",
       "del": "xdgu5z96",
       "g": "2026-12-14",
-      "serialNumber": "TG7262570002BM"
+      "serialNumber": "TG7262570002BM",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP10-1D%20_%202026-12-14T13_24_47Z.pdf?d=w44b7c3e988a9475898efd9a3b777c9a6&csf=1&web=1&e=PdObcA"
     },
     "BP11-1D": {
       "p": "2026-12-14",
       "del": "xnrab394",
       "g": "2026-12-14",
-      "serialNumber": "TG7262570001CE"
+      "serialNumber": "TG7262570001CE",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP11-1D%20_%202026-12-14T13_22_49Z.pdf?d=w27eb77feb21344fb88fc81a503a90216&csf=1&web=1&e=oPzByD"
     },
     "BP12-1D": {
       "p": "2026-12-14",
@@ -1245,13 +1250,15 @@
       "p": "2026-12-14",
       "del": "xnrab394",
       "g": "2026-12-14",
-      "serialNumber": "TG7262570001H5"
+      "serialNumber": "TG7262570001H5",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP13-1D%20_%202026-12-14T13_16_39Z.pdf?d=wf6123828675d498097ca88f66c653eab&csf=1&web=1&e=V9Azle"
     },
     "BP14-1D": {
       "p": "2026-12-14",
       "del": "xnrab394",
       "g": "2026-12-14",
-      "serialNumber": "TG7262580000MS"
+      "serialNumber": "TG7262580000MS",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP14-1D%20_%202026-12-14T13_14_54Z.pdf?d=w78d5f9f4f50745d6b57c4387103de22d&csf=1&web=1&e=NffLLa"
     },
     "BP01-1D": {
       "p": "2026-12-15",
@@ -1276,8 +1283,7 @@
     "BP05-1D": {
       "p": "2026-12-15",
       "del": "xm0cliku",
-      "g": "2026-12-15",
-      "serialNumber": "TG7262560000BZ"
+      "g": "2026-12-15"
     },
     "BP06-1D": {
       "p": "2026-12-15",
