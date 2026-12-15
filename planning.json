@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T14:05:11.372Z",
+  "updatedAt": "2026-12-15T07:54:48.946Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -273,6 +273,14 @@
       "units": 4
     },
     {
+      "id": "xju7yu8t",
+      "date": "2026-12-14",
+      "units": 1,
+      "shipId": "s6",
+      "hut": "3A",
+      "status": "Geleverd"
+    },
+    {
       "date": "2026-12-15",
       "hut": "1D",
       "id": "xm0cliku",
@@ -543,14 +551,6 @@
       "shipId": "x9qxg5tx",
       "hut": "3C",
       "status": "Gepland"
-    },
-    {
-      "id": "xju7yu8t",
-      "date": "2026-12-14",
-      "units": 1,
-      "shipId": "s6",
-      "hut": "3A",
-      "status": "Geleverd"
     }
   ],
   "units": {
@@ -1207,11 +1207,13 @@
     },
     "BP07-1D": {
       "p": "2026-12-14",
-      "del": "xm0cliku"
+      "del": "xm0cliku",
+      "g": "2026-12-15"
     },
     "BP08-1D": {
       "p": "2026-12-14",
-      "del": "xm0cliku"
+      "del": "xm0cliku",
+      "g": "2026-12-15"
     },
     "BP09-1D": {
       "p": "2026-12-14",
@@ -1267,11 +1269,13 @@
     },
     "BP05-1D": {
       "p": "2026-12-15",
-      "del": "xm0cliku"
+      "del": "xm0cliku",
+      "g": "2026-12-15"
     },
     "BP06-1D": {
       "p": "2026-12-15",
-      "del": "xm0cliku"
+      "del": "xm0cliku",
+      "g": "2026-12-15"
     },
     "BP01-5A": {
       "p": "2027-01-04",
