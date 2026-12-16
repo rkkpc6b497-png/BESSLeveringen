@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:14:22.044Z",
+  "updatedAt": "2026-12-16T08:14:32.679Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -1211,7 +1211,8 @@
       "p": "2026-12-14",
       "del": "xm0cliku",
       "g": "2026-12-15",
-      "serialNumber": "TG7262560000W7"
+      "serialNumber": "TG7262560000W7",
+      "inspectionUrl": "https://vangeldergroep.sharepoint.com/:b:/r/sites/projecten/IP24028/Projectdocumenten/05%20TM/Keuren/Ingangscontrole%20megapacks/Block%20Bravo%20(B1)/IP25102%20Ingangscontrole%20BESS%20_%20Blok%20Bravo%20BP07-1D%20_%202026-12-15T14_06_37Z.pdf?d=w2c872262da7c4a4ebc19c245bba0e9f2&csf=1&web=1&e=by7Gtw"
     },
     "BP08-1D": {
       "p": "2026-12-14",
