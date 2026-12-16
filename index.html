@@ -242,6 +242,11 @@
     #nav>.tab:nth-child(2){margin-right:12px}
     .delrow .chk{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--pp-lbl);cursor:pointer}
     .delrow .chk input{width:16px;height:16px;margin:0}
+
+    .pm{fill:#c026d3;stroke:#fff;stroke-width:.8;pointer-events:none}
+    .trk>li.need{border-top-color:#c026d3}
+    .plan-panel .pp.ro.one .trk>li.need{border-top:0;border-left-color:#c026d3}
+    .trk>li.need .v.no{color:var(--fg)}
 </style>
 </head>
 <body>
@@ -1485,6 +1490,7 @@ const PLAN_STATES = [
 const PV = { root: null, svg: null, box: null, rects: {}, vb: { x: PLAN_VB[0], y: PLAN_VB[1], w: PLAN_VB[2] }, sel: new Set(), tool: 'pan', filter: null, ptrs: new Map(), raf: 0, fitted: false, drag: null, pinch: null };
 
 const planToday = () => { const n = new Date(); return ds(n.getFullYear(), n.getMonth(), n.getDate()); };
+const unitMissing = id => { if (!isPlaced(id)) return []; const u = S.units[id] || {}, m = []; if (!u.serialNumber) m.push('serienummer'); if (!u.inspectionUrl) m.push('ingangscontrole'); return m; };
 const unitDel = id => { const u = S.units[id]; return (u && u.del && S.deliveries.find(d => d.id == u.del)) || null; };
 const planDate = id => { const u = S.units[id], d = unitDel(id); return (u && u.p) || (d && d.status === 'Bevestigd' ? d.date : ''); };
 const planDerived = id => { const u = S.units[id]; return !!(u && !u.p && planDate(id)); };
@@ -1602,6 +1608,8 @@ function planBuild() {
     const t = mk('text', { x: cx, y: cy, class: 'pt', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.min(7.2, Math.min(u.w, u.h) * 0.7) }, g);
     if (u.h > u.w) t.setAttribute('transform', `rotate(-90 ${cx} ${cy})`);
     t.textContent = u.id;
+    const mr = Math.min(3, Math.min(u.w, u.h) * 0.28);
+    (PV.marks = PV.marks || {})[u.id] = mk('circle', { cx: u.x + u.w - mr - 1, cy: u.y + mr + 1, r: mr, class: 'pm', display: 'none' }, g);
   });
   const box = document.createElement('div');
   box.className = 'plan-box';
@@ -1695,9 +1703,11 @@ function planPaint() {
     let cls = 'pu s-' + st;
     if (unitOverdue(u.id)) cls += ' od';
     if (PV.sel.has(u.id)) cls += ' sel';
-    if (PV.filter && PV.filter !== st) cls += ' dim';
+    const miss = unitMissing(u.id);
+    if (PV.filter && (PV.filter === 'missing' ? !miss.length : PV.filter !== st)) cls += ' dim';
     el.setAttribute('class', cls);
-    el.firstChild.textContent = `${u.id} · ${planStateText(u.id)}`;
+    el.firstChild.textContent = `${u.id} · ${planStateText(u.id)}${miss.length ? ' · mist: ' + miss.join(', ') : ''}`;
+    if (PV.marks && PV.marks[u.id]) PV.marks[u.id].setAttribute('display', miss.length ? 'inline' : 'none');
   });
 }
 function planSelChanged() {
@@ -1930,10 +1940,11 @@ function planPanel() {
       + dStep('g', 'Geleverd en geplaatst op', gDate, gDate || planToday(), (x.loc || unitState(id) === 'onsite') ? 'Nog niet geplaatst' : 'Nog niet geleverd', '')
       + dStep('conn', 'Aangesloten op', x.conn, x.conn || (gDate ? planToday() : ''), 'Nog niet aangesloten', '')
       + dStep('live', 'In bedrijf op', x.live, x.live || (x.conn ? planToday() : ''), 'Nog niet in bedrijf', '');
-    const docs = `<li class="${x.serialNumber ? 'ok' : ''}">${EDIT
+    const placedNow = isPlaced(id);
+    const docs = `<li class="${x.serialNumber ? 'ok' : placedNow ? 'need' : ''}">${EDIT
           ? `<label class="k" for="pv-serial">Serienummer</label><input id="pv-serial" type="text" maxlength="120" placeholder="Voer serienummer in" value="${esc(x.serialNumber || '')}">`
           : `<span class="k">Serienummer</span><span class="v${x.serialNumber ? '' : ' no'}">${x.serialNumber ? esc(x.serialNumber) : 'Nog niet geregistreerd'}</span>`}</li>`
-      + `<li class="${x.inspectionUrl ? 'ok' : ''}">${EDIT
+      + `<li class="${x.inspectionUrl ? 'ok' : placedNow ? 'need' : ''}">${EDIT
           ? `<label class="k" for="pv-inspection">Ingangscontrole (SharePoint-link naar PDF)</label><input id="pv-inspection" type="url" placeholder="https://...sharepoint.com/..." value="${esc(x.inspectionUrl || '')}">`
           : `<span class="k">Ingangscontrole</span><span class="v${x.inspectionUrl ? '' : ' no'}">${x.inspectionUrl ? `<a href="${esc(x.inspectionUrl)}" target="_blank" rel="noopener noreferrer">Open PDF</a>` : 'Nog geen document gekoppeld'}</span>`}</li>`;
     return `<div class="pp one${EDIT ? '' : ' ro'}" style="--blk:${col}">
@@ -1959,7 +1970,7 @@ function planPanel() {
 function planV() {
   const c = planCounts(), n = PLAN_UNITS.length;
   const delivSum = S.deliveries.filter(d => d.status === 'Geleverd').reduce((t, d) => t + d.units, 0);
-  const chips = PLAN_STATES.map(([k, label, col]) => `<button class="chip${PV.filter === k ? ' on' : ''}" onclick="planFilter('${k}')"><i class="sw" style="background:${col}"></i>${label} <b>${c[k]}</b></button>`).join('');
+  const chips = PLAN_STATES.map(([k, label, col]) => `<button class="chip${PV.filter === k ? ' on' : ''}" onclick="planFilter('${k}')"><i class="sw" style="background:${col}"></i>${label} <b>${c[k]}</b></button>`).join('').concat(`<button class="chip${PV.filter === 'missing' ? ' on' : ''}" onclick="planFilter('missing')" title="Geplaatste units waarvan serienummer of ingangscontrole nog ontbreekt"><i class="sw" style="background:#c026d3"></i>Gegevens ontbreken <b>${PLAN_UNITS.filter(u => unitMissing(u.id).length).length}</b></button>`);
   const hutOpts = PLAN_HUTS.map(h => `<option value="${h}">${h} &middot; blok ${PLAN_BLOK[h]}</option>`).join('');
   return `<h1>Plattegrond</h1>
   <p class="text-sm mb-3" style="color:var(--mut)">Geleverd en geplaatst op locatie: <b style="color:var(--fg)">${c.done + c.connected + c.live}</b> van ${n}${c.done + c.connected + c.live !== delivSum ? ` &middot; <span style="color:var(--warn)">volgens de agenda is ${delivSum} geleverd</span>` : ''}</p>
@@ -2252,6 +2263,7 @@ function dash() {
 
   return `<h1>Totaaloverzicht</h1>
   ${(() => { const us = PLAN_UNITS.filter(u => unitState(u.id) === 'onsite'); return us.length ? `<div class="card p-3.5 mb-4 warnbar"><span><b>${us.length} ${us.length === 1 ? 'unit' : 'units'} op locatie, nog niet geplaatst:</b> ${us.slice(0, 6).map(u => { const l = (S.units[u.id] || {}).loc; return `${u.id} (blok ${u.blok}${l ? ', ' + esc(l) : ''})`; }).join('; ')}${us.length > 6 ? ` en ${us.length - 6} andere` : ''}. Telt pas mee in de voortgang na plaatsing.</span><button class="btn" onclick="go(PLAN_TAB)">Naar plattegrond</button></div>` : ''; })()}
+  ${(() => { const ms = PLAN_UNITS.filter(u => unitMissing(u.id).length); if (!ms.length) return ''; const ns = ms.filter(u => unitMissing(u.id).includes('serienummer')).length, ni = ms.filter(u => unitMissing(u.id).includes('ingangscontrole')).length; return `<div class="card p-3.5 mb-4 warnbar"><span><b>${ms.length} ${ms.length === 1 ? 'unit' : 'units'} geplaatst, maar gegevens ontbreken:</b> ${ns} zonder serienummer, ${ni} zonder ingangscontrole.</span><button class="btn" onclick="PV.filter='missing';go(PLAN_TAB)">Toon op plattegrond</button></div>`; })()}
   ${cap < NEED ? `<div class="card p-3.5 mb-4 warnbar" style="background:color-mix(in srgb,var(--warn) 8%,var(--card))"><span><b style="color:var(--warn)">Scheepscapaciteit te laag.</b> Bekend: ${cap} units, nodig: ${NEED}. Er ontbreken nog ${NEED - cap} units.</span><button class="btn" onclick="go(SHIPS_TAB)">Naar Schepenlijst</button></div>` : ''}
   <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 mb-5">${k.map(x => `<div class="card p-3 kpi"><span>${x[0]}</span><b>${x[1]}</b><span class="text-xs">${x[2]}</span></div>`).join('')}</div>
   <h2>Maandoverzicht</h2>
