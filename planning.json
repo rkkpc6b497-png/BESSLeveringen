@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T10:21:02.184Z",
+  "updatedAt": "2026-12-26T18:58:37.169Z",
   "lastMonth": "2027-02",
   "ships": [
     {
@@ -62,7 +62,7 @@
       "cap": 20,
       "trackingUrl": "https://www.marinetraffic.com/en/ais/home/shipid:9581371/zoom:14",
       "mmsi": "211151710",
-      "arrived": false,
+      "arrived": true,
       "departed": false
     },
     {
